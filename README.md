@@ -1,2 +1,12 @@
-# tp-eeb-revision
-Révision du titre professionnel Électricien d’équipement du bâtiment • fiches, QCM et ateliers pratiques
+# Atelier EEB
+
+[Open the study site](https://ddelpha.github.io/tp-eeb-revision/)
+
+Static, no dependencies at runtime. Open index.html directly, use VS Code Live Server or run python3 -m http.server 8000 from this folder. GitHub Pages serves the root of main.
+
+- Edit questions.js to add an item. Fields are competence number, prompt, correct option, two distractors and explanation. The app shuffles options.
+- Edit workshops.js for the three mock practicals. Separate checklist tasks with a pipe.
+- Edit guide.md and run python3 build.py with Pandoc available. Commit chapters.js alongside the source.
+- index.html, app.js and style.css control layout and interactions. No private data belongs in these public files. Practice records are held in browser local storage, separately per device and origin.
+
+Independent preparation for RNCP37442. Practice exercises are original simulations, not released exam papers. Refer to the current national framework and centre instructions.
