@@ -25,11 +25,8 @@ function home(){
  <p class="muted">The QCM can fall between installation and commissioning. Total examination time is 16 h 50.</p>`
 }
 function practical(id){
- if(!workshops[id])return title('15 h each · Original simulations','Practical workshops')+`<p>Work from the French brief. Draw your plan first, then use the checks and open the correction. Suggested split includes one hour for inspection.</p><div class="grid">${workshops.map(([h,d],i)=>card('practice/'+i,'Sujet 0'+(i+1),h,d,'Open brief')).join('')}</div>`+section(5,'Detailed walkthrough • Sujet 01')
- let [h,d,...cases]=workshops[id]
- return `<a href="#practice">← All workshops</a><h1>${h}</h1><p class="note">Simulation sur papier ou sur plateau encadré. Aucune mise sous tension autonome. Respectez les instructions du centre.</p>${clock('work'+id,900)}
- ${cases.map(([brief,tasks,answer],i)=>`<article lang="fr"><small>Espace 0${i+1} · ${[7,3,4][i]} h</small><h3>${['Logement','Parties communes','Tertiaire'][i]}</h3><p>${brief}</p>${tasks.split('|').map((t,j)=>check('task'+id+i+j,t)).join('')}<details><summary>Correction proposée</summary>${answer}</details></article>`).join('')}
- <article><small>Inspection · 1 h</small><p>Vérifiez le repérage, la tenue mécanique, les finitions, la concordance avec le plan et la propreté. Notez les réserves et les contrôles restant à effectuer.</p><a href="#oral">Commissioning rehearsal →</a></article>`
+ if(!/^[0-2]$/.test(id))return title('15 h each · Original simulations','Practical workshops')+`<p>Work from the French brief. Draw your plan first, then use the checks and open the correction. Suggested split includes one hour for inspection.</p><div class="grid">${workshops.map(([h,d],i)=>card('practice/'+i,'Sujet 0'+(i+1),h,d,'Open brief')).join('')}</div>`+section(11,'Before you start • ECF skills')+section(5,'Detailed walkthrough • Sujet 01')
+ return dossier(Number(id))
 }
 function clock(key,minutes){
  state[key]??={left:minutes*60}
@@ -80,7 +77,7 @@ function quiz(){
 }
 function render(){
  let [route,id]=location.hash.slice(1).split('/')
- let views={home,quiz,practice:()=>practical(id),guide:()=>title('CCP 1 + CCP 2','Study guide')+section(2,'Exam day & registration',true)+section(4,'Nine competency checks',true)+section(3,'Historical question map')+section(7,'12-minute written drill')+section(1,'How to read the evidence'),oral:()=>title('Two individual stages','Commissioning & jury')+clock('service',30)+section(6,'Mise en service · 30 min',true)+clock('interview',20)+section(8,'Entretien final · 20 min',true),sources:()=>title('Evidence & exercises','Source library')+section(9,'National framework and historical ECFs',true)+section(10,'Supplementary exercises',true)}
+ let views={home,quiz,practice:()=>practical(id),guide:()=>title('CCP 1 + CCP 2','Study guide')+section(2,'Exam day & registration',true)+section(4,'Nine competency checks',true)+section(11,'From ECF to the practical exam')+section(3,'Historical question map')+section(7,'12-minute written drill')+section(1,'How to read the evidence'),oral:()=>title('Two individual stages','Commissioning & jury')+clock('service',30)+section(6,'Mise en service · 30 min',true)+clock('interview',20)+section(8,'Entretien final · 20 min',true),sources:()=>title('Evidence & exercises','Source library')+section(9,'National framework and historical ECFs',true)+section(10,'Supplementary exercises',true)}
  if(!Object.hasOwn(views,route))route='home'
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  app.innerHTML=views[route]();tick();window.scrollTo(0,0)

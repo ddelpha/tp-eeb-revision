@@ -166,3 +166,20 @@ These are complementary teaching materials from other courses. Use historical di
 - [Éduscol access control](https://sti.eduscol.education.fr/ressources_pedagogiques/ressources-pedagogiques-autour-du-controle-dacces) — compare entry and intrusion functions.
 - [Éduscol store extension](https://sti.eduscol.education.fr/ressources_pedagogiques/eclairage-communicant-extension-dune-linstallation) — rehearse handing over the modified installation.
 - [Session organiser FAQ, p.9](https://www.responsabledesession.fr/uploads/FAQ_14_04_2026_Questions_Reponses.pdf#page=9) — availability of marking grids.
+
+## 11 | Bridge from ECF to the practical exam
+
+These original drills draw on first-assessment revision topics. They carry no official marks. Use them before opening a candidate pack.
+
+| Action | Try it in French | Check your reasoning |
+|---|---|---|
+| Read a plan | « Où va la prise et quel départ la dessert ? » | A plan d’implantation fixes position. A schéma développé explains operation. A wiring schedule and the device manual establish actual connections. |
+| Mark out | « Puis-je mesurer en diagonale sur le dessin ? » | Follow the planned route. A path 0.8 m across then 1.2 m down uses 2 m before allowances. Three individual conductors following it require 6 conductor-metres before allowances. Count a multicore cable by route length instead. |
+| Prepare the support | « Comment éviter une coupe trop courte ? » | Check the actual angles, end caps, tees and cover clearances before marking final cuts. For a recessed spot use the specified cut-out diameter. |
+| Identify roles | « Horloge, fusible, contacteur, disjoncteur divisionnaire. Que protège chaque appareil ? » | The clock issues orders, the contactor switches a load, the fuse and branch breaker provide overcurrent protection within their ratings. |
+| Select equipment | « À quoi sert la boîte de dérivation ? » | It encloses connections and branch points. Check cable entries, space and accessibility. A conduit provides mechanical protection and routing. |
+| Stop safely | « Mon multimètre affiche zéro. Puis-je intervenir ? » | No. Follow the prescribed isolation and safety procedure with the responsible person. A multimeter reading is not a VAT. Use the specified protective equipment. |
+| Diagnose | « La commande répond mais le portail force. Quelle autre piste ? » | Consider mechanical alignment or obstruction. Secure the situation and report it. Do not defeat a safety device. |
+| Handover | « Le client veut une borne. Que faut-il distinguer ? » | Separate personal electrical authorisation, installer qualification and installation requirements. Verify current scope before accepting work. |
+
+**Five practice sessions.** Day 1, mark out the three panels and calculate materials. Day 2, complete the residential brief. Day 3, tackle common and commercial areas. Day 4, compare with the diagrams and repeat failed functions. Day 5, practise commissioning and the interview. For a timed mock, use the separate 15-hour clock and the centre’s schedule.

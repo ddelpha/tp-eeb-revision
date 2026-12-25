@@ -10,3 +10,6 @@ Static, no dependencies at runtime. Open index.html directly, use VS Code Live S
 - index.html, app.js and style.css control layout and interactions. No private data belongs in these public files. Practice records are held in browser local storage, separately per device and origin.
 
 Independent preparation for RNCP37442. Practice exercises are original simulations, not released exam papers. Refer to the current national framework and centre instructions.
+
+## Practical dossiers
+Edit dossiers.js for the coordinates, technical assumptions, functional chains and test cases. The order matches workshops.js. practical.js renders the elevations, diagrams, printable candidate and answer sheets and browser-local notes. Positions are mock panel coordinates only. Do not copy private course packs into this public project.
