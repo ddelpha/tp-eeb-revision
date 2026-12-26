@@ -18,7 +18,7 @@ function home(){
  const n=Object.keys(state).filter(k=>k.startsWith('task')&&state[k]).length
  return `<div class="hero"><div class="copy"><div class="tag">TP EEB &nbsp; / &nbsp; RNCP 37442</div><h1>Électricien<br>d’équipement<br>du bâtiment</h1><p>Study the nine competencies in English, then practise the exam in French.</p><a class="btn bright" href="#guide">Start revising →</a><a class="btn" href="#quiz">Take the QCM</a></div>${panel}</div>
  <div class="bar"><strong>Workshop progress</strong><progress max="27" value="${n}"></progress>${n} / 27 checks <strong>Last QCM &nbsp; ${state.last||'—'}</strong></div>
- <h2>Practise by exam stage</h2><div class="grid">
+ <a class="bar decklink" href="#cards"><strong>Flashcards · 7 séries</strong><span>213 French revision cards</span><b>Browse →</b></a><h2>Practise by exam stage</h2><div class="grid">
  ${card('practice','01 / 15 h','Installation','Three mock exams, each with a home, communal area and commercial space.','Choose a workshop')}
  ${card('oral','02 / 30 + 20 min','Commissioning & jury','Rehearse the supervised checks and your professional interview.','Practise aloud')}
  ${card('quiz','03 / 60 min','Questionnaire','36 French questions with explanations and targeted retries.','Test yourself')}</div>
@@ -77,10 +77,10 @@ function quiz(){
 }
 function render(){
  let [route,id]=location.hash.slice(1).split('/')
- let views={home,quiz,practice:()=>practical(id),guide:()=>title('CCP 1 + CCP 2','Study guide')+section(2,'Exam day & registration',true)+section(4,'Nine competency checks',true)+section(11,'From ECF to the practical exam')+section(3,'Historical question map')+section(7,'12-minute written drill')+section(1,'How to read the evidence'),oral:()=>title('Two individual stages','Commissioning & jury')+clock('service',30)+section(6,'Mise en service · 30 min',true)+clock('interview',20)+section(8,'Entretien final · 20 min',true),sources:()=>title('Evidence & exercises','Source library')+section(9,'National framework and historical ECFs',true)+section(10,'Supplementary exercises',true)}
+ let views={home,quiz,cards:()=>flashPage(id),practice:()=>practical(id),guide:()=>title('CCP 1 + CCP 2','Study guide')+section(2,'Exam day & registration',true)+section(4,'Nine competency checks',true)+section(11,'From ECF to the practical exam')+section(3,'Historical question map')+section(7,'12-minute written drill')+section(1,'How to read the evidence'),oral:()=>title('Two individual stages','Commissioning & jury')+clock('service',30)+section(6,'Mise en service · 30 min',true)+clock('interview',20)+section(8,'Entretien final · 20 min',true),sources:()=>title('Evidence & exercises','Source library')+section(9,'National framework and historical ECFs',true)+section(10,'Supplementary exercises',true)}
  if(!Object.hasOwn(views,route))route='home'
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
- app.innerHTML=views[route]();tick();window.scrollTo(0,0)
+ app.innerHTML=views[route]();if(route==="cards"&&id)refreshCards();tick();window.scrollTo(0,0)
 }
 window.onhashchange=render
 render()

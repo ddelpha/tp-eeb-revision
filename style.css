@@ -22,3 +22,8 @@
 }
 .letters{fill:#17394d;stroke:none;font:20px system-ui}
 @media print{.answers .paths{max-height:88mm}.answers h3{break-after:avoid}}
+.decklink{background:#dcefe9;text-decoration:none;color:#154e45}.decklink b{margin-left:auto}
+#findF{width:100%;margin-top:12px;padding:14px;border:1px solid #87969e;border-radius:10px;font:inherit}
+#listF details{padding:14px;background:#f4f8f6}#listF button[aria-pressed=true]{background:#176859}
+.flashFig{display:block;width:min(480px,100%);margin:14px auto}
+@media(min-width:801px) and (max-width:1020px){nav{gap:14px}}

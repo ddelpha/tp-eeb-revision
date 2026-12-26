@@ -13,3 +13,6 @@ Independent preparation for RNCP37442. Practice exercises are original simulatio
 
 ## Practical dossiers
 Edit dossiers.js for the coordinates, technical assumptions, functional chains and test cases. The order matches workshops.js. practical.js renders the elevations, diagrams, printable candidate and answer sheets and browser-local notes. Positions are mock panel coordinates only. Do not copy private course packs into this public project.
+
+## Flashcards
+decks.js contains French question/answer pairs adapted by topic and position from seven earlier review sets. Repeated subjects are intentional. Keep IDs and array positions stable so local progress still maps to the right card. Append new items instead of reordering. flash.js handles search, illustrations, self-assessment and shuffle. The quiz score is separate. Use #cards/all for cross-deck search.
